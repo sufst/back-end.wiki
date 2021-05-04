@@ -68,7 +68,8 @@ If you already have the VM installed go to step 14.
 19. Set up the backend systemctl service.
     1. `sudo touch /etc/systemd/system/back-end.service`.
     2. `sudo nano /etc/systemd/system/back-end.service`.
-    3. Copy the following -> 
+    3. Copy the following
+
 ```
 [Unit]
 Description=SUFST backend service
@@ -83,7 +84,9 @@ ExecStart=/home/sufst/back-end/backend-venv/bin/python3 /home/sufst/back-end/ser
 [Install]
 WantedBy=multi-user.target
 ```
-    4. `sudo systemctl daemon-reload`.
-    5. `sudo systemctl start back-end.service`.
-    6. `sudo systemctl status back-end.service`
-    7. There should be no errors in the status of the backend service.
+
+20. Start the back-end service.
+    1. `sudo systemctl daemon-reload`.
+    2. `sudo systemctl start back-end.service`.
+    3. `sudo systemctl status back-end.service`
+    4. There should be no errors in the status of the backend service.
