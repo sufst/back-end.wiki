@@ -93,3 +93,4 @@ WantedBy=multi-user.target
 21. Test if the back-end is reachable from a local machine.
     1. On a local machine [Most likely the machine you are running the VM on] -> go to `http://<IP>:5000/user` e.g. `http://192.168.1.232:5000/user` in a browser.
     2. You should see a response message along the lines of -> `msg: "Missing Authorization Header"`.
+    3. Congradulations! You have a working back-end 👍 
