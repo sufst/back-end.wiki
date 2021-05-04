@@ -55,7 +55,7 @@ If you already have the VM installed go to step 14.
     6. `sudo apt install python-pip`
     7. `sudo apt-get install python3-venv` -> Y
 16. Set up a Virtual Environment for the Back-end.
-    1. [Inside `/back-end` folder] -> `python3 -m venv backend-env`
+    1. [Inside `/back-end` folder] -> `python3 -m venv backend-venv`
 17. Set up the backend python environment.
     1. `source backend-venv/bin/activate` -> `(backend-venv)` should now be right of the terminal user account.
     2. `pip install wheel`.
