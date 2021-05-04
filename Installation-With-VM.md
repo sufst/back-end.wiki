@@ -64,5 +64,26 @@ If you already have the VM installed go to step 14.
 18. Test the backend server.
     1. [In the backend directory with backend-venv active] -> `python server.py`.
     2. The Licence should appear with no errors.
-19. 
+    3. `ctrl-c` -> close the server.
+19. Set up the backend systemctl service.
+    1. `sudo touch /etc/systemd/system/back-end.service`.
+    2. `sudo nano /etc/systemd/system/back-end.service`.
+    3. Copy the following -> 
+```
+[Unit]
+Description=SUFST backend service
+After=network.target
 
+[Service]
+User=sufst
+Group=www-data
+WorkingDirectory=/home/sufst/back-end
+ExecStart=/home/sufst/back-end/backend-venv/bin/python3 /home/sufst/back-end/server.py
+
+[Install]
+WantedBy=multi-user.target
+```
+    4. `sudo systemctl daemon-reload`.
+    5. `sudo systemctl start back-end.service`.
+    6. `sudo systemctl status back-end.service`
+    7. There should be no errors in the status of the backend service.
