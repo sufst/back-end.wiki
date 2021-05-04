@@ -44,4 +44,7 @@ If you already have the VM installed go to step 14.
     1. Open a terminal [IF ON WINDOWS -> I recommend using Windows Terminal which is available on the Windows Store]
     2. `ssh sufst@<IP>` e.g. `ssh sufst@192.168.1.232`.
     3. If prompted for `yes/no` for security then select `yes`.
-14. 
+14. Clone the latest version of the Back-End from Git.
+    1. [In home directory] -> `git clone https://github.com/sufst/back-end.git`.
+15. Install the Python environment.
+    1. 
