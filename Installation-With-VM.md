@@ -16,22 +16,32 @@ If you already have the VM installed go to step 14.
     10. Hard disk file type -> VDI
     11. Storage on physical disk -> Dynmanically allocated.
     12. (create).
-4. (Settings) on the new VM.
-5. (Network).
-6. Attached to -> Bridged Adapter.
-7. Name -> MAKE SURE IT IS YOUR LOCAL ADAPTER.
-8. (Start) the VM.
-9. (Select start-up disk) menu should appear.
+4. Set the VM Network adapter. 
+    1. (Settings) on the new VM.
+    2. (Network).
+    3. Attached to -> Bridged Adapter.
+    4. Name -> MAKE SURE IT IS YOUR LOCAL ADAPTER.
+5. (Start) the VM.
+6. (Select start-up disk) menu should appear.
     1. Chose the Ubuntu Server 18.04.5 .iso file downloaded in step 1.
-10. (Start)
-11. Go through the Ubuntu server install.
+7. (Start)
+8. Go through the Ubuntu server install.
     1. Most screens are straightforward.
     2. Configure a guided storage layout -> Set up this disk as an LVM group.
     3. Profile setup -> Rest of the guide assumes you put `sufst` for all fields.
     4. Install OpenSSH server -> Mark to install.
     5. The install of security updates may take a while...
-12. (Reboot) [will appear once all updates are complete].
-13. On reboot it will say `Please remove the installation medium`.
-    1. Restart the VM [(machine) -> (reset) -> (Reset)].
-14. Wait for VM to start [Should be a screen that starts with `Ubuntu 18.04.5 LTS sufst tty1`].
-
+9. (Reboot) [will appear once all updates are complete].
+10. On reboot it will say `Please remove the installation medium`.
+    1. [If you don't want to assign more CPU] Restart the VM [ON VM WINDOW TOP BAR (machine) -> (reset) -> (Reset)].
+    2. [If you want to assign more CPU] Close the VM -> VM Settings -> System -> Processors -> <= 4 -> Start the VM.
+11. Wait for VM to start [Should be a screen that starts with `Ubuntu 18.04.5 LTS sufst tty1`].
+12. If you know the VM IP Address skip this step, if not, follow below.
+    1. Log in -> sufst (enter) sufst (enter)
+    2. `ifconfig` -> The VM IP will be under an `inet` section on one of the adapters [should be e.g. 192.168.1.232].
+    3. The adapter will be named e.g. `enp0s3` [should be of a similar form but will be different on each VM].
+13. SSH into the VM.
+    1. Open a terminal [IF ON WINDOWS -> I recommend using Windows Terminal which is available on the Windows Store]
+    2. `ssh sufst@<IP>` e.g. `ssh sufst@192.168.1.232`.
+    3. If prompted for `yes/no` for security then select `yes`.
+14. 
