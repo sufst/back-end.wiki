@@ -38,8 +38,9 @@ If you already have the VM installed go to step 14.
 11. Wait for VM to start [Should be a screen that starts with `Ubuntu 18.04.5 LTS sufst tty1`].
 12. If you know the VM IP Address skip this step, if not, follow below.
     1. Log in -> sufst (enter) sufst (enter)
-    2. `ifconfig` -> The VM IP will be under an `inet` section on one of the adapters [should be e.g. 192.168.1.232].
-    3. The adapter will be named e.g. `enp0s3` [should be of a similar form but will be different on each VM].
+    2. You should now see the IP of the VM in the top section of the window. 
+    3. If you can't see the VM IP, run `sudo apt install net-tools` and then `ifconfig` -> The VM IP will be under an `inet` section on one of the adapters [should be e.g. 192.168.1.232].
+    4. The adapter will be named e.g. `enp0s3` [should be of a similar form but will be different on each VM].
 13. SSH into the VM.
     1. Open a terminal [IF ON WINDOWS -> I recommend using Windows Terminal which is available on the Windows Store]
     2. `ssh sufst@<IP>` e.g. `ssh sufst@192.168.1.232`.
@@ -90,7 +91,8 @@ WantedBy=multi-user.target
     2. `sudo systemctl start back-end.service`.
     3. `sudo systemctl status back-end.service`
     4. There should be no errors in the status of the backend service.
-21. Test if the back-end is reachable from a local machine.
+21. You can now exit the Python venv using `deactivate`.  
+22. Test if the back-end is reachable from a local machine.
     1. On a local machine [Most likely the machine you are running the VM on] -> go to `http://<IP>:5000/user` e.g. `http://192.168.1.232:5000/user` in a browser.
     2. You should see a response message along the lines of -> `msg: "Missing Authorization Header"`.
     3. Congradulations! You have a working back-end 👍 
